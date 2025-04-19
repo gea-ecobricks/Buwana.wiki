@@ -12,7 +12,7 @@ Buwana database is called the the EarthenAuth_db.  Here's a breakdown of the dat
 
 | Table Name             | Purpose                                                                                              | Status  |
 |-------------------------|------------------------------------------------------------------------------------------------------|---------|
-| **apps_tb**            | Stores information about applications registered in the system, including registration date and login activity. | Pending Dev   |
+| **[apps_tb](https://github.com/gea-ecobricks/buwana/wiki/Apps-Registry-Table)**            | Stores information about applications registered in the system, including registration date and login activity. | Deployed!   |
 | **ayyew_score_tb**     | Holds data related to users' Ayyew scores, including their consumption and plastic usage metrics.     | Pending Dev  |
 | **communities_tb**     | Stores details of communities, such as their name, country, type, and other metadata.                | Active  |
 | **continents_tb**      | Contains information about continents, including their codes, names in different languages, and geographical data. | Active  |
