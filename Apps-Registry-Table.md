@@ -1,8 +1,10 @@
-# apps_tb — Application Registry Table
+## apps_tb — Application Registry Table
 
 The `apps_tb` table stores metadata for all applications that use the Buwana authentication system. Each app that integrates with Buwana for login, credential management, or user services must register a record in this table.
 
-This allows Buwana to:
+This allows the registered app to use Buwana to:
+- Provide an awesome registration process for their app
+- Provide a versatile non-corporate login method for their app
 - Track login and signup activity per app
 - Display custom branding and messaging per app
 - Manage app-specific user connections via `user_app_connections_tb`
@@ -10,15 +12,15 @@ This allows Buwana to:
 
 ---
 
-## 🛠️ Table Overview
+### 🛠️ Table Overview
 
-# 📦 `apps_tb` Table – Buwana Authentication System
+## 📦 `apps_tb` Table – Buwana Authentication System
 
 The `apps_tb` table stores configuration and metadata for third-party or internal apps that use the Buwana authentication system. Each app entry defines how users from the Buwana system can register, authenticate, and interact with that app.
 
 ---
 
-## 🔧 Table Structure
+### 🔧 Table Structure
 
 | Field                  | Type            | Description |
 |------------------------|-----------------|-------------|
@@ -56,7 +58,7 @@ The `apps_tb` table stores configuration and metadata for third-party or interna
 
 ---
 
-## 💡 Usage Notes
+### 💡 Usage Notes
 
 - `client_id` and `client_secret` are used for OAuth flows. You may omit `client_secret` if using public clients like mobile apps.
 - The `app_emojis_array` enables apps to personalize login animations and UI flair using themed emojis (e.g., 🐵🐢🌍).
@@ -64,12 +66,6 @@ The `apps_tb` table stores configuration and metadata for third-party or interna
 - The `owner_buwana_id` allows Buwana admins to track and attribute apps to users or developer teams.
 
 ---
-
-## 🔐 Example: Emoji Array
-
-```json
-["🐵", "🦉", "🦋", "🐢", "🌍", "🐝", "🦊"]
-
 
 ## 🧩 App Registration
 
@@ -82,10 +78,7 @@ Currently, we are manually entering new apps into the database (i.e. EarthCal). 
 
 ---
 
-## 🌈 Example: app_emojis_array
+### 🌈 Example: app_emojis_array
 
 The `app_emojis_array` column should contain a JSON-encoded array of emoji characters. These are used in the animated submit button on signup/login pages.
 
-### GoBrik Example:
-```json
-["🐵","🦉","🦋","🐢","🐸","🦊","🐝","🦜","🐞","🐙","🦧","🦩","🐺","🐠","🦎","🐘","🪲","🦒","🦭","🦓","🦚","🪱","🐍","🦌","🦔"]
