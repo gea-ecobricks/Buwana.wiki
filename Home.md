@@ -1,5 +1,5 @@
 
-## Buwana User Authenthentication System
+## Buwana User Authentication System
 
 The Buwana system is inspired by the unique challenges of serving our global movement and maintaining our principles.  After six years of operating our own social action platform, it is clear that moving forward, we need our own account system for login access to our websites and apps so that we're not dependent on corporate services.  
 
