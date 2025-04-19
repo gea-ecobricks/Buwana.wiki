@@ -1,4 +1,4 @@
-## 🔗 `user_app_connections_tb` – Buwana User ↔ App Link Table
+## 🔗 `user_app_connections_tb`
 
 The `user_app_connections_tb` is a simple table that acts as a **many-to-many relationship** bridge between `users_tb` and `apps_tb`. It allows Buwana to track which users have connected, registered, or authenticated with which apps in the ecosystem (e.g., GoBrik, EarthCal, OpenBooks, etc.).
 
