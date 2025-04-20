@@ -1,9 +1,9 @@
 
-## Buwana User Authentication System
+## Buwana User Authenthentication System
 
 The Buwana system is inspired by the unique challenges of serving our global movement and maintaining our principles.  After six years of operating our own social action platform, it is clear that moving forward, we need our own account system for login access to our websites and apps so that we're not dependent on corporate services.  
 
-Our vision is that Buwana accounts will be an open, non-proprietary credentials to login to regenerative apps.  A Buwana account will hold core community, geographical and ecological data that are transfereable between such apps.  Buwana accounts will not just be breach-secure but also secure from data-minining as the platform will be presided over by a not-for-profit, for-earth enterprise.  
+Our vision is that Buwana accounts will be an open, non-proprietary credentials to login to regenerative apps.  A Buwana account will hold core community, bioregional and earth cycle data that are transferable between such apps.  Buwana accounts will not just be breach-secure but also secure from data-minining as the platform will be presided over by a not-for-profit, for-earth enterprise.  
 
 Buwana accounts are stored and managed in a database separate from our main GoBrik app.  Our vision is that this account system will be useable by other regenerative apps as a credential management system independent of GoBrik-- yet will allow connectivity using the parrallel community, bio-region and earthen-cycles scopes that will unite the users of these apps.
 
@@ -12,7 +12,7 @@ Buwana database is called the the EarthenAuth_db.  Here's a breakdown of the dat
 
 | Table Name             | Purpose                                                                                              | Status  |
 |-------------------------|------------------------------------------------------------------------------------------------------|---------|
-| **[apps_tb](https://github.com/gea-ecobricks/buwana/wiki/Apps-Registry-Table)**            | Stores information about applications registered in the system, including registration date and login activity. | Deployed!   |
+| **apps_tb**            | Stores information about applications registered in the system, including registration date and login activity. | Pending Dev   |
 | **ayyew_score_tb**     | Holds data related to users' Ayyew scores, including their consumption and plastic usage metrics.     | Pending Dev  |
 | **communities_tb**     | Stores details of communities, such as their name, country, type, and other metadata.                | Active  |
 | **continents_tb**      | Contains information about continents, including their codes, names in different languages, and geographical data. | Active  |
@@ -29,3 +29,4 @@ Buwana database is called the the EarthenAuth_db.  Here's a breakdown of the dat
 
 
 * Nomenclature note *:  In the GoBrik table we write table names with tb_ at the start of the table name (using a plural noun i.e. ecobricks, ecobrickers, etc) if it is only used on GoBrik.  On the buwana database we add the _tb at the end of the name (using a plural nound i.e. users, countries, watershed, etc.).  On the GoBrik database, if a table is mirrored on Buwana, we name it the same as on the Buwana database (i.e. communities_tb, languages_tb, countries_tb etc.)
+
