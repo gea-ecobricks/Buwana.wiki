@@ -1,145 +1,142 @@
-# Buwana Signup Flow Breakdown
-
-The Buwana signup process consists of a series of seven steps that incrementally collect, validate, and verify user information while integrating with newsletter systems and client applications. This document outlines each step in the process, its purpose, data handled, and key backend operations.
+# 🧭 Buwana Signup Flow Breakdown
+*A step-by-step guide from `signup-1` to `signup-7`, including purpose, frontend input, backend actions, and client integration.*
 
 ---
 
-## 🧩 Step 1: `signup-1.php` — Initial User Info Collection
+### 🧩 Step 1: `signup-1.php` — Name & Credential Type
 
-### Purpose:
-Capture the user’s basic identity and login preference.
+**Purpose:**  
+Capture the user's name and preferred login method (email or phone).
 
-### Information Collected:
+**User Input:**
 - `first_name`
-- `credential_type` (email or phone)
+- `credential_type`
 
-### Backend Actions:
-- Validates input for length and special characters
-- Uses JavaScript validation before submission
-- Proceeds to `signup-2.php` upon validation
+**Backend:**
+- JavaScript validation (live + on submit)
+- No backend PHP processing at this stage
 
----
-
-## 🧩 Step 2: `signup-2.php` — Credential Input
-
-### Purpose:
-Capture the user’s preferred login method (email or phone).
-
-### Information Collected:
-- `credential_key` (e.g., email address or phone number)
-
-### Backend Actions:
-- Validates format of input
-- Checks for existing user in the Buwana system
-- Proceeds to `signup-3.php` if input is valid and unique
+**Next:**  
+Form is submitted to `signup-2.php`
 
 ---
 
-## 🧩 Step 3: `signup-3.php` — Bot Detection & Honeypot
+### 🧩 Step 2: `signup-2.php` — Enter Credential & Anti-Bot Check
 
-### Purpose:
-Prevent spam or bot submissions.
+**Purpose:**  
+Collect login credential and screen for bots.
 
-### Information Collected:
-- Hidden honeypot field
+**User Input:**
+- `credential_key` (email or phone)
 
-### Backend Actions:
-- If honeypot field is filled, the user is flagged as a bot and submission is rejected
-- Proceeds to `signup-4.php` for valid users
-
----
-
-## 🧩 Step 4: `signup-4.php` — Verification Code
-
-### Purpose:
-Authenticate the user’s control over their submitted credential.
-
-### Information Collected:
-- `verification_code`
-
-### Backend Actions:
-- Compares submitted code to one sent via email/SMS
-- Fails gracefully with error if code is invalid
-- Proceeds to `signup-5.php` upon successful verification
+**Backend (`signup-2_process.php`):**
+- Honeypot field detection
+- Time-based bot check
+- Credential validation and uniqueness check
+- Stores session data
+- Redirects to `signup-3.php`
 
 ---
 
-## 🧩 Step 5: `signup-5.php` — Newsletter Subscription
+### 🧩 Step 3: `signup-3.php` — Credential Verification
 
-### Purpose:
-Allow user to opt into various newsletters (e.g., Earthen).
+**Purpose:**  
+Verify ownership of email or phone number.
 
-### Information Collected:
-- `subscribed_newsletters`
-- `ghost_member_id` (if already registered with Ghost CMS)
+**User Input:**
+- Verification code
 
-### Backend Actions (`signup-5_process.php`):
-- Calls Ghost API to subscribe user or update their subscriptions
-- Sets `terms_of_service = 1`
-- Updates `users_tb.account_status = 'registered and subscribed, no login'`
-- Redirects to `signup-6.php`
+**Backend (`signup-3_process.php`):**
+- Validates submitted code
+- Expiry & rate limits enforced
+- Marks user as verified
+- Redirects to `signup-4.php`
 
 ---
 
-## 🧩 Step 6: `signup-6.php` — Final Account Setup
+### 🧩 Step 4: `signup-4.php` — Bioregional Localization
 
-### Purpose:
-Finalize user account with location, language, and community settings.
+**Purpose:**  
+Collect watershed and location data for bioregional mapping.
 
-### Information Collected:
+**User Input:**
+- `river_name`
+- `location_full` (optional)
+
+**Backend (`signup-4_process.php`):**
+- River is matched to watershed ID
+- Geolocation fields populated
+- Updates user’s watershed & location
+- Redirects to `signup-5.php`
+
+---
+
+### 🧩 Step 5: `signup-5.php` — Newsletter Subscriptions
+
+**Purpose:**  
+Let user subscribe to Earthen newsletters.
+
+**User Input:**
+- `subscriptions[]`
+
+**Backend (`signup-5_process.php`):**
+- Adds user to Ghost CMS (or updates membership)
+- Updates `users_tb`:
+  - `account_status = 'registered and subscribed, no login'`
+  - `terms_of_service = 1`
+- Redirects to `signup-6.php?id=XYZ`
+
+---
+
+### 🧩 Step 6: `signup-6.php` — Finalize Account + Client Sync
+
+**Purpose:**  
+Gather final profile info and create the user in the client app.
+
+**User Input:**
 - `country_id`
 - `language_id`
 - `community_name`
 - `earthling_emoji`
 
-### Backend Actions (`signup-6_process.php`):
-- Updates `users_tb` with final profile data
-- Loads client app config and DB connection (e.g., GoBrik, Earthcal)
-- Creates matching user in client app's database via `create_user.php`
-- Updates `user_app_connections_tb` with `status=registered` and timestamp
-- Redirects to `signup-7.php` for confirmation
+**Backend (`signup-6_process.php`):**
+- Updates `users_tb` with selected fields
+- Loads client app config (e.g., `gobrik_env.php`)
+- Calls `create_user.php`:
+  - Inserts user into client app DB (`users_tb` or `tb_ecobrickers`)
+  - Updates `user_app_connections_tb` with status = `registered`
+- Redirects to `signup-7.php?id=XYZ`
 
 ---
 
-## 🧩 Step 7: `signup-7.php` — Confirmation & Redirect
+### 🧩 Step 7: `signup-7.php` — Confirmation & Redirect
 
-### Purpose:
-Inform user of successful signup and redirect them to the client app.
+**Purpose:**  
+Thank the user and redirect to app dashboard.
 
-### Information Displayed:
-- Welcome message including:
-  - `first_name`
-  - `earthling_emoji`
-  - `app_display_name`
-- Countdown-based redirect to the client app login
+**Backend:**
+- Fetches `first_name`, `earthling_emoji` from DB
+- Loads app info from `fetch_app_info.php`
 
-### Backend Actions:
-- Fetches `users_tb.first_name` and `app_info`
-- JavaScript displays a 5-second countdown before redirect
+**Frontend:**
+- Displays final success message
+- Countdown redirect to client app login URL
+- Translation support + RTL layout
 
 ---
 
-## 🔒 Additional Systems Integrated
+### 🔄 Supporting Systems
 
-### Earthen Newsletter
-- Ghost CMS integration via API
-- Email confirmation + `ghost_member_id` used for updates
-
-### App Provisioning
-- Custom config files per app (e.g., `gobrik_env.php`)
-- Dynamic account creation in client app DB
+| System       | Purpose                              |
+|--------------|--------------------------------------|
+| Ghost CMS    | Manages newsletter subscriptions     |
+| Client Apps  | User record provisioning             |
+| Buwana DB    | Identity and centralized user fields |
 
 ---
 
-## 📂 Related Files
+### 🔐 Privacy & Terms Handling
 
-- `create_user.php`
-- `fetch_app_info.php`
-- `app-modals.php` (modal UI logic)
-- `buwana-terms-<lang>.js` (privacy policy translations)
-
----
-
-## ✍️ Maintainers
-Developed and maintained by the [Global Ecobrick Alliance](https://ecobricks.org) in support of regenerative apps.
-
+- Translation text in `buwana-terms-xx.js`
+- Dynamic client app name injected via `{{appName}}`
+- Shown in modal via `openBuwanaPrivacy()`
