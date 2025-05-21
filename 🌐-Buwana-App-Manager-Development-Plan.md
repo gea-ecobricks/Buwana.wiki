@@ -62,7 +62,7 @@ Allow developers to register and configure new apps within Buwana. Will break do
 **Section 1:  Basic**
 
 
-* FIXED:
+** FIXED:
 
 * app_id
 
@@ -82,7 +82,7 @@ Allow developers to register and configure new apps within Buwana. Will break do
 
 * owner_buwana_id
 
-* BASIC
+** BASIC
 
 * app_name
 
@@ -110,7 +110,7 @@ Allow developers to register and configure new apps within Buwana. Will break do
 
 
 
-* CORE TEXTS
+** CORE TEXTS
 
 * app_slogan
 
@@ -123,7 +123,7 @@ Allow developers to register and configure new apps within Buwana. Will break do
 
 
 
-* BASIC GRAPHICS
+** BASIC GRAPHICS
 
 * app_logo_url
 
@@ -137,7 +137,7 @@ Allow developers to register and configure new apps within Buwana. Will break do
 
 
 
-* REGISTRATION GRAPHICS
+** REGISTRATION GRAPHICS
 
 * signup_top_img_url_xxx
 
