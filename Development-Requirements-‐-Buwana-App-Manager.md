@@ -63,13 +63,13 @@ Buwana accounts serve as core credentials across regenerative applications. BAM 
 
 ## 4. Notifications
 
-### 4.1 To the Dev Team
+###To the Dev Team
 - A built in Bug report form will send messages from users across the buwana ecosystem to our development team.
 
-### 4.2 To the BAM
+###To the BAM
 - App creation success email.  Critical error notifications.
 
-### 4.3 To the Buwana User
+###To the Buwana User
 - Account creation and login codes sent by email.
 
 ## 5. Operational Requirements
@@ -103,16 +103,11 @@ Buwana accounts serve as core credentials across regenerative applications. BAM 
 - Phone notifications
 - Peer user validation
 
-## 10. Modification Log
-| Date | Change | Author |
-|------|--------|--------|
-| 22-May-2025 | Initial restructure to project format | Assistant |
-
-## 11. Code Base
+## 10. Code Base
 
 The Buwana system is developed fully in PHP, javascript, HTML and CSS.
 
-## 12. Database Tables Overview
+## 11. Database Tables Overview
 
 | Table Name | Purpose | Status |
 |------------|---------|--------|
@@ -131,7 +126,7 @@ The Buwana system is developed fully in PHP, javascript, HTML and CSS.
 | watersheds_countries | Watershed-country links | Paused |
 | watersheds_tb | Watershed metadata | Paused |
 
-### 12.2 Appendix B: Nomenclature Notes
+## 12 Appendix B: Nomenclature Notes
 - Buwana uses suffix `_tb` for table names (e.g. `users_tb`).
 - GoBrik uses prefix `tb_` for internal-only tables.
 - Shared tables retain Buwana's naming style across both platforms.
