@@ -3,22 +3,23 @@
 ## 1. Executive Summary
 
 ### 1.1 The Basic Concept
-The Buwana authentication system addresses the need for a decentralized, secure, and regenerative login system for users of our global platforms. It replaces dependency on third-party corporate login systems by offering an open, not-for-profit alternative.
+The Buwana authentication system addresses the need for a secure, fun and human and earth-friendly login system that resonates with the core principles of regenerative apps. It provides a resonant alternative to third-party corporate SSO login systems by offering an open, not-for-profit alternative that embodies the core tenets of Earthen ethics.
 
 ### 1.2 Recommended Solution
-Buwana accounts will serve as core credentials across regenerative applications. Stored in a dedicated `EarthenAuth_db`, this system allows flexible integration while safeguarding user privacy and maintaining organizational integrity.
+Buwana accounts will serve as core credentials across regenerative applications. Stored in a dedicated `EarthenAuth_db`, this system allows flexible integration while safeguarding user privacy and maintaining organizational integrity.  It enables app developers to out-source the deployment a complex app-registration flow and user-management system to the buwana platform and protocol.
 
 ### 1.3 Scope
 - Global scope for regenerative app users.
-- Centralized identity across platforms like GoBrik and others.
+- Centralized identity across regenerative apps (like GoBrik, EarthCal, EarthBooks, OpenBooks and others to come).
+- Independent signup infrastructure.
 - Independent login infrastructure.
-- Storage of identity, community, bioregion, and earth cycle data.
+- Central maintenance of identity, community, bioregion, and earth cycle data in the Buwana app
 
 ### 1.4 Benefits
 - Privacy and security aligned with for-Earth principles.
-- Reduced dependency on corporate authentication platforms.
+- Remove dependency on corporate authentication platforms.
 - Seamless app-to-app credential usage and sharing.
-- Encourages ecosystem integration through a common login framework.
+- Encourages App ecosystem integration through a common login framework and core bioregional localization.
 
 ## 2. Process Requirements
 
