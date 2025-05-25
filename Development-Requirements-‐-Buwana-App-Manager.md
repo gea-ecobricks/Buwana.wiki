@@ -3,23 +3,27 @@
 ## 1. Executive Summary
 
 ### 1.1 The Basic Concept
-The Buwana authentication system addresses the need for a secure, fun and human and earth-friendly login system that resonates with the core principles of regenerative apps. It provides a resonant alternative to third-party corporate SSO login systems by offering an open, not-for-profit alternative that embodies the core tenets of Earthen ethics.
+The Buwana authentication system addresses the need for a secure, fun and human and Earth-friendly app user authenticaion system that resonates with the core principles of regenerative apps. Buwana provides a resonant alternative to third-party corporate SSO login systems by offering an open, not-for-profit alternative that embodies the core tenets of Earthen ethics.  The Buwana App manager allows admins to setup, deploy and monitor their Buwana integrated apps and user registration statistics.
 
-### 1.2 Recommended Solution
-Buwana accounts will serve as core credentials across regenerative applications. Stored in a dedicated `EarthenAuth_db`, this system allows flexible integration while safeguarding user privacy and maintaining organizational integrity.  It enables app developers to out-source the deployment a complex app-registration flow and user-management system to the buwana platform and protocol.
+### 1.2 The BAM Solution
+The Buwana App Manager (BAM) will provide a one-stop-shop for admins to setup, deploy and manage their buwana integration and monitor user stats. 
 
 ### 1.3 Scope
-- Global scope for regenerative app users.
-- Centralized identity across regenerative apps (like GoBrik, EarthCal, EarthBooks, OpenBooks and others to come).
+Buwana accounts serve as core credentials across regenerative applications. BAM users will use their Buwana account to login to the BAM.  There they will have full access to the setup integration of their app (apps_tb) and limited access to view users signed up on BAM and track user registrations and activitiy (users_tb).  BAM thus enables app developers to out-source the deployment a complex app-registration flow and user-management system to the buwana platform and protocol.
+
+- BAM has full access to their app's record inn the apps_tb .
+- Buwana users can use the app they signup to... then use that to access other apps in the Buwana ecosystem.
 - Independent signup infrastructure.
 - Independent login infrastructure.
 - Central maintenance of identity, community, bioregion, and earth cycle data in the Buwana app
 
-### 1.4 Benefits
+### 1.4 Benefits for Regenerative App Managers
 - Privacy and security aligned with for-Earth principles.
 - Remove dependency on corporate authentication platforms.
 - Seamless app-to-app credential usage and sharing.
-- Encourages App ecosystem integration through a common login framework and core bioregional localization.
+- Benefit of belonging to an ecosystem of regenerative apps
+- Make use of users bioregion, community and humanity-score stats in app.
+
 
 ## 2. Process Requirements
 
@@ -27,52 +31,62 @@ Buwana accounts will serve as core credentials across regenerative applications.
 - Users log in via unified Buwana accounts.
 - Data stored in `EarthenAuth_db`.
 - System designed to support multi-app access.
+- BAM is developed as any other Buwana App in the apps_tb
+- BAM uses Buwana accounts
 
-### 2.2 Updating
-- Status indicators required for app and database record activity.
-- Modification logs necessary for future traceability.
+### 2.2 Development
+- Development of BAM will occur in the Global Ecobrick Alliance's Buwana repository.  This is the same repository that also handles the signup and registration of Buwana users.  https://github.com/gea-ecobricks/Buwana
+- The Buwana repository is a fork of the GoBrik repository which is a fork of the Ecobricks-org repos.
 
-### 2.3 Functions
+### 2.3 BAM Functions
 | Function | Description |
 |----------|-------------|
-| Account Registration | Create new Buwana account |
-| Credential Management | Store and manage login data |
-| Community Linking | Associate users with communities |
-| Identity Validation | Ensure integrity of user credentials |
-| Secure Access | Authenticate users across apps |
+| Setup an App | Create the integration for a regenerative app to use Buwana |
+| Customize Integraion | Set the language strings, logos, icons, terms of use and more for the app |
+| Manage Users | View the users that have signed up on the app, see registration trends |
+| View trends | View a graphical display of users signups and registrations over time |
+| Validate Humanity | See and judge a user's humanity using the built in Buwana user humanity score |
+| Group by Bioregion | User's localize themselves by river basin.  Use this for ecological grouping and actions |
+
 
 ## 3. User Interface
 
 ### 3.1 Backend
-- Admin and developer access to user and app records.
+- Master admins work on cpanel and phpmyadmin and with the github code
 
-### 3.2 GoBrik Page
-- Integration with GoBrik via external credential flow.
+### 3.2 BAM Front End
+- This will be the interface used my app admins to setup up and manage their apps
 
-### 3.3 Front End
+### 3.3 Buwana Front End
 - Simple registration and login interface for users.
-- Minimal branding to emphasize ecosystem neutrality.
+- Branding adapts to the app's client_id
 
 ## 4. Notifications
 
 ### 4.1 To the Dev Team
-- Logs and alerts when app access or data anomalies occur.
+- A built in Bug report form will send messages from users across the buwana ecosystem to our development team.
 
-### 4.2 To the User
-- Account creation and login notifications.
+### 4.2 To the BAM
+- App creation success email.  Critical error notifications.
+
+### 4.3 To the Buwana User
+- Account creation and login codes sent by email.
 
 ## 5. Operational Requirements
 
 ### 5.1 GitHub Connection
-- None currently required, but GitHub issues may track dev tasks.
+- We will use the Buwana repo on the Global Ecobrick Alliance's Github account for development.
 
 ## 6. Connections
 
-### 6.1 GitHub
-- Used for development tracking and documentation (planned).
+### 6.1 Mailgun
+- For emailing
 
-### 6.2 Knack
-- Currently not planned, but reserved for front-end administration.
+### 6.2 Designated SMS Service
+- Not yet set up.  Planned for phone number registration option (as an alternative to email)
+
+### 6.2 ChatGPT CODES
+- For deployment.
 
 ## 7. Security Requirements
 - All credentials encrypted at rest.
@@ -82,19 +96,23 @@ Buwana accounts will serve as core credentials across regenerative applications.
 ## 8. Open Issues
 - Finalize schema for ayyew_score_tb.
 - Determine external apps' access protocols.
+- Develop JWT session instead of PHP sessions
 
 ## 9. Future Enhancements
-- OAuth integration for optional compatibility.
-- Account linking with ecosystem partner platforms.
+- SMS notifications
+- Phone notifications
+- Peer user validation
 
 ## 10. Modification Log
 | Date | Change | Author |
 |------|--------|--------|
 | 22-May-2025 | Initial restructure to project format | Assistant |
 
-## 11. Appendices
+## 11. Code Base
 
-### 11.1 Appendix A: Database Tables Overview
+The Buwana system is developed fully in PHP, javascript, HTML and CSS.
+
+## 12. Database Tables Overview
 
 | Table Name | Purpose | Status |
 |------------|---------|--------|
@@ -113,7 +131,7 @@ Buwana accounts will serve as core credentials across regenerative applications.
 | watersheds_countries | Watershed-country links | Paused |
 | watersheds_tb | Watershed metadata | Paused |
 
-### 11.2 Appendix B: Nomenclature Notes
+### 12.2 Appendix B: Nomenclature Notes
 - Buwana uses suffix `_tb` for table names (e.g. `users_tb`).
 - GoBrik uses prefix `tb_` for internal-only tables.
 - Shared tables retain Buwana's naming style across both platforms.
