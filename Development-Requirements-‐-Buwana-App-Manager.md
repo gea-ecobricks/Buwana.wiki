@@ -1,6 +1,4 @@
-# Buwana App Manager Requirements
-
-## 1. Executive Summary
+## 1. Project Summary
 
 ### 1.1 The Basic Concept
 The Buwana authentication system addresses the need for a secure, fun and human and Earth-friendly app user authenticaion system that resonates with the core principles of regenerative apps. Buwana provides a resonant alternative to third-party corporate SSO login systems by offering an open, not-for-profit alternative that embodies the core tenets of Earthen ethics.  The Buwana App manager allows admins to setup, deploy and monitor their Buwana integrated apps and user registration statistics.
