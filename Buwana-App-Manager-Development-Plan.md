@@ -62,7 +62,7 @@ Allow developers to register and configure new apps within Buwana. Will break do
 **Section 1:  Basic**
 
 
-** FIXED:
+***Automatically set data**
 
 * app_id
 
@@ -82,7 +82,7 @@ Allow developers to register and configure new apps within Buwana. Will break do
 
 * owner_buwana_id
 
-** BASIC
+** Step one: Set core app data** 
 
 * app_name
 
@@ -110,7 +110,7 @@ Allow developers to register and configure new apps within Buwana. Will break do
 
 
 
-** CORE TEXTS
+** Step 2: Set app texts strings**
 
 * app_slogan
 
@@ -123,7 +123,7 @@ Allow developers to register and configure new apps within Buwana. Will break do
 
 
 
-** BASIC GRAPHICS
+** Steo 3: Set basic app graphics**
 
 * app_logo_url
 
@@ -137,7 +137,7 @@ Allow developers to register and configure new apps within Buwana. Will break do
 
 
 
-** REGISTRATION GRAPHICS
+** Steo 4: Set signup graphics**
 
 * signup_top_img_url_xxx
 
