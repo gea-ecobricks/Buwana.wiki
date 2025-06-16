@@ -9,9 +9,9 @@ Each ring is uniquely cut with a secret pattern, representing your identity and 
 So, what’s happening behind the sparkle?
 
 * Your Buwana login produces a secure JWT (your ring).
-* It contains encoded info like who you are and what you can access.
-* It’s signed with a private key known only to Buwana.
-* Any Buwana app can verify it using the public key.
+* It contains encoded info like who you are and what you can access (based on the app's scopes).
+* It’s signed with a private key known only to Buwana (💎 the secret pattern!).
+* Any Buwana app can verify it using the JWK public key check (the village registry).
 
 ## Detailed Breakdown
 
