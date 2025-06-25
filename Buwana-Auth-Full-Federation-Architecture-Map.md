@@ -16,19 +16,19 @@ Buwana Authorization Server | Central SSO, OIDC, OAuth2 server
 <p>Earthcal calls <code>createJWTloginURL()</code> generating PKCE challenge, state, nonce</p>
 </li>
 <li>
-<p>User redirected to <code>buwana.ecobricks.org/auth/authorize</code></p>
+<p>User redirected to <code>buwana.ecobricks.org/authorize</code></p>
 </li>
 <li>
 <p>If not logged in, redirected to <code>/en/login.php</code></p>
 </li>
 <li>
-<p>Credentials validated, returns to <code>/auth/authorize</code></p>
+<p>Credentials validated, returns to <code>/authorize</code></p>
 </li>
 <li>
 <p>Authorization code issued, redirect back to Earthcal <code>/auth/callback</code></p>
 </li>
 <li>
-<p>Code exchanged at <code>/auth/token</code> (PKCE verified)</p>
+<p>Code exchanged at <code>/token</code> (PKCE verified)</p>
 </li>
 <li>
 <p>ID token + Access token issued</p>
@@ -37,7 +37,7 @@ Buwana Authorization Server | Central SSO, OIDC, OAuth2 server
 <p>Earthcal validates ID token using JWKS</p>
 </li>
 <li>
-<p>Optional call to <code>/auth/userinfo</code> for full profile</p>
+<p>Optional call to <code>/userinfo</code> for full profile</p>
 </li>
 </ol>
 <hr>
