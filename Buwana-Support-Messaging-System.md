@@ -106,14 +106,14 @@ resolved_at | DATETIME NULL | When resolved
 closed_at | DATETIME NULL | When fully closed
 
 
-<pre><code class="language-sql">CREATE TABLE conversation_tag_map_tb (
+<pre><code class="language-sql">CREATE TABLE message_reads_tb (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    conversation_id BIGINT UNSIGNED NOT NULL,
-    tag_id BIGINT UNSIGNED NOT NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE KEY unique_conversation_tag (conversation_id, tag_id),
-    INDEX (conversation_id),
-    INDEX (tag_id)
+    message_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    read_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_reader (message_id, user_id),
+    INDEX (message_id),
+    INDEX (user_id)
 );
 </code></pre>
 <hr>
