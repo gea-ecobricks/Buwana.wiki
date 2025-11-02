@@ -1,0 +1,135 @@
+<html><head></head><body><h1>Buwana Support Conversations System</h1>
+<h2>Overview</h2>
+<p>The <strong>Buwana Support Conversations System</strong> extends the Buwana shared database to allow unified bug reporting, feedback handling, and internal support response flow across all Buwana‑enabled applications. Users from any Buwana‑connected app can initiate a support conversation; support agents and developers can respond, track status, tag and prioritize conversations, and coordinate resolution.</p>
+<p>This system is intentionally named using <strong>generic conversation/message terminology</strong>, rather than support‑specific labels. The structure allows future evolution to support:</p>
+<ul>
+<li>
+<p>Public community forums</p>
+</li>
+<li>
+<p>Open bug‑tracking workflows</p>
+</li>
+<li>
+<p>Feature‑discussion boards</p>
+</li>
+<li>
+<p>Hybrid public/private conversations</p>
+</li>
+</ul>
+<p>By avoiding locked‑in terminology like "tickets" and "comments," this schema remains extensible for future development paths.</p>
+<hr>
+<h2>Primary Use Case</h2>
+<p>Initially, this system will power:</p>
+<blockquote>
+<p>A unified support channel for all Buwana‑authenticated users.</p>
+</blockquote>
+<p>It will enable:</p>
+<ul>
+<li>
+<p>Users to submit issues</p>
+</li>
+<li>
+<p>Support staff to read, respond, and manage reports</p>
+</li>
+<li>
+<p>Optional developer assignment</p>
+</li>
+<li>
+<p>Threaded conversation history</p>
+</li>
+<li>
+<p>Tagging, prioritization, and workflow status tracking</p>
+</li>
+<li>
+<p>Attachment uploads (screenshots, logs, etc.)</p>
+</li>
+<li>
+<p>Voting usefulness/importance for prioritization</p>
+</li>
+</ul>
+<p>This ensures the Buwana ecosystem has an integrated support and collaboration pipeline independent from any individual app.</p>
+<hr>
+<h2>Core Tables</h2>
+<p>The following <strong>six tables</strong> represent the foundational conversation system:</p>
+<ol>
+<li>
+<p><strong>conversations_tb</strong> — container thread for a user‑initiated discussion</p>
+</li>
+<li>
+<p><strong>messages_tb</strong> — individual message entries inside a conversation</p>
+</li>
+<li>
+<p><strong>attachments_tb</strong> — files associated with a conversation or specific message</p>
+</li>
+<li>
+<p><strong>conversation_upvotes_tb</strong> — user votes signaling importance/support</p>
+</li>
+<li>
+<p><strong>conversation_tags_tb</strong> — central label/catalog table for tagging</p>
+</li>
+<li>
+<p><strong>conversation_tag_map_tb</strong> — many‑to‑many table assigning tags to conversations</p>
+</li>
+</ol>
+<p>A future version will add read‑tracking and advanced metadata.</p>
+<hr>
+<h2>Table Descriptions</h2>
+<h3>1) <code>conversations_tb</code></h3>
+<p>Represents a conversation thread created by a Buwana user. Contains summary, workflow status, optional assignment, and timestamps.</p>
+<h3>2) <code>messages_tb</code></h3>
+<p>Stores individual user or staff messages belonging to a conversation. Enables threaded interactions.</p>
+<h3>3) <code>attachments_tb</code></h3>
+<p>Stores metadata for uploaded files (e.g. screenshots) attached to either the full conversation or individual messages.</p>
+<h3>4) <code>conversation_upvotes_tb</code></h3>
+<p>Tracks Buwana users who upvote a conversation, improving prioritization.</p>
+<h3>5) <code>conversation_tags_tb</code></h3>
+<p>Defines the set of available tags.</p>
+<h3>6) <code>conversation_tag_map_tb</code></h3>
+<p>Assigns tags to conversations (many‑to‑many relation).</p>
+<hr>
+<h1>Table Schemas</h1>
+<h2>conversations_tb</h2>
+
+Field | Type | Notes
+-- | -- | --
+id | BIGINT UNSIGNED PK | Unique conversation ID
+user_id | BIGINT UNSIGNED FK | Creator (Buwana user)
+title | VARCHAR(255) | Summary title
+description | TEXT | Summary body
+status | ENUM | Workflow state
+priority | ENUM | Priority assignment
+category | VARCHAR(100) | Optional classification
+assigned_to | BIGINT UNSIGNED | Staff/developer handling
+created_at | DATETIME | Creation time
+updated_at | DATETIME | Last update
+resolved_at | DATETIME NULL | When resolved
+closed_at | DATETIME NULL | When fully closed
+
+
+<pre><code class="language-sql">CREATE TABLE conversation_tag_map_tb (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    conversation_id BIGINT UNSIGNED NOT NULL,
+    tag_id BIGINT UNSIGNED NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_conversation_tag (conversation_id, tag_id),
+    INDEX (conversation_id),
+    INDEX (tag_id)
+);
+</code></pre>
+<hr>
+<h2>Next Steps</h2>
+<p>Future versions will add:</p>
+<ul>
+<li>
+<p>Per‑conversation read state</p>
+</li>
+<li>
+<p>Per‑message read state</p>
+</li>
+<li>
+<p>Extended workflow metadata</p>
+</li>
+<li>
+<p>Public/private visibility logic</p>
+</li>
+</ul></body></html>
