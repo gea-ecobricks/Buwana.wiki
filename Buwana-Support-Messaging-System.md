@@ -1,4 +1,4 @@
-<html><head></head><body><h1>Buwana Support Conversations System</h1>
+<html><head></head><body>
 <h2>Overview</h2>
 <p>The <strong>Buwana Support Conversations System</strong> extends the Buwana shared database to allow unified bug reporting, feedback handling, and internal support response flow across all Buwana‑enabled applications. Users from any Buwana‑connected app can initiate a support conversation; support agents and developers can respond, track status, tag and prioritize conversations, and coordinate resolution.</p>
 <p>This system is intentionally named using <strong>generic conversation/message terminology</strong>, rather than support‑specific labels. The structure allows future evolution to support:</p>
