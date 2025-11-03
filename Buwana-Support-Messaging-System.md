@@ -74,18 +74,54 @@
 <p>A future version will add read‑tracking and advanced metadata.</p>
 <hr>
 <h2>Table Descriptions</h2>
-<h3>1) <code>conversations_tb</code></h3>
+<ol>
+<li>
+<p><code>conversations_tb</code></p>
+</li>
+</ol>
 <p>Represents a conversation thread created by a Buwana user. Contains summary, workflow status, optional assignment, and timestamps.</p>
-<h3>2) <code>messages_tb</code></h3>
+<ol start="2">
+<li>
+<p><code>messages_tb</code></p>
+</li>
+</ol>
 <p>Stores individual user or staff messages belonging to a conversation. Enables threaded interactions.</p>
-<h3>3) <code>attachments_tb</code></h3>
-<p>Stores metadata for uploaded files (e.g. screenshots) attached to either the full conversation or individual messages.</p>
-<h3>4) <code>conversation_upvotes_tb</code></h3>
+<ol start="3">
+<li>
+<p><code>attachments_tb</code></p>
+</li>
+</ol>
+<p>Stores metadata for uploaded files (e.g., screenshots) attached to either the full conversation or individual messages.</p>
+<ol start="4">
+<li>
+<p><code>conversation_upvotes_tb</code></p>
+</li>
+</ol>
 <p>Tracks Buwana users who upvote a conversation, improving prioritization.</p>
-<h3>5) <code>conversation_tags_tb</code></h3>
+<ol start="5">
+<li>
+<p><code>conversation_tags_tb</code></p>
+</li>
+</ol>
 <p>Defines the set of available tags.</p>
-<h3>6) <code>conversation_tag_map_tb</code></h3>
+<ol start="6">
+<li>
+<p><code>conversation_tag_map_tb</code></p>
+</li>
+</ol>
 <p>Assigns tags to conversations (many‑to‑many relation).</p>
+<ol start="7">
+<li>
+<p><code>conversation_readers_tb</code></p>
+</li>
+</ol>
+<p>Tracks the latest time a user has viewed a conversation. Supports determining unread conversations.</p>
+<ol start="8">
+<li>
+<p><code>message_reads_tb</code></p>
+</li>
+</ol>
+<p>Tracks when a user has read a specific message. Enables per‑message read status.</p>
 <hr>
 <h1>Table Schemas</h1>
 <h2>conversations_tb</h2>
@@ -106,14 +142,14 @@ resolved_at | DATETIME NULL | When resolved
 closed_at | DATETIME NULL | When fully closed
 
 
-<pre><code class="language-sql">CREATE TABLE conversation_tag_map_tb (
+<pre><code class="language-sql">CREATE TABLE message_reads_tb (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    conversation_id BIGINT UNSIGNED NOT NULL,
-    tag_id BIGINT UNSIGNED NOT NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE KEY unique_conversation_tag (conversation_id, tag_id),
-    INDEX (conversation_id),
-    INDEX (tag_id)
+    message_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    read_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_reader (message_id, user_id),
+    INDEX (message_id),
+    INDEX (user_id)
 );
 </code></pre>
 <hr>
