@@ -324,21 +324,198 @@ closed_at | DATETIME NULL | When fully closed
 );
 </code></pre>
 <hr>
-<h2>Next Steps</h2>
-<p>Future versions will add:</p>
-<ul>
-<li>
-<p>Per‑conversation read state</p>
-</li>
-<li>
-<p>Per‑message read state</p>
-</li>
-<li>
-<p>Extended workflow metadata</p>
-</li>
-<li>
-<p>Public/private visibility logic</p>
-</li>
-</ul></body></html>
-</li>
-</ul></body></html>
+
+
+
+---
+
+## messages_tb
+| Field | Type | Notes |
+|-------|------|-------|
+| id | BIGINT UNSIGNED PK | Message ID |
+| conversation_id | BIGINT UNSIGNED FK | Parent conversation |
+| user_id | BIGINT UNSIGNED FK | Author |
+| body | TEXT | Message text |
+| parent_id | BIGINT UNSIGNED | Optional threaded reply |
+| created_at | DATETIME | Creation time |
+| updated_at | DATETIME | Last update |
+
+```sql
+CREATE TABLE messages_tb (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    conversation_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    body TEXT NOT NULL,
+    parent_id BIGINT UNSIGNED NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX (conversation_id),
+    INDEX (user_id),
+    INDEX (parent_id)
+);
+```
+
+---
+
+## attachments_tb
+| Field | Type | Notes |
+|-------|------|-------|
+| id | BIGINT UNSIGNED PK | Attachment ID |
+| conversation_id | BIGINT UNSIGNED FK | Linked conversation |
+| message_id | BIGINT UNSIGNED FK | Optional linked message |
+| file_url | TEXT | Stored file path/URL |
+| file_type | VARCHAR(50) | MIME/format |
+| created_at | DATETIME | Creation time |
+
+```sql
+CREATE TABLE attachments_tb (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    conversation_id BIGINT UNSIGNED NOT NULL,
+    message_id BIGINT UNSIGNED NULL,
+    file_url TEXT NOT NULL,
+    file_type VARCHAR(50),
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX (conversation_id),
+    INDEX (message_id)
+);
+```
+
+---
+
+## conversation_upvotes_tb
+| Field | Type | Notes |
+|-------|------|-------|
+| id | BIGINT UNSIGNED PK | Upvote ID |
+| conversation_id | BIGINT UNSIGNED FK | Linked conversation |
+| user_id | BIGINT UNSIGNED FK | User who upvoted |
+| created_at | DATETIME | Timestamp |
+
+```sql
+CREATE TABLE conversation_upvotes_tb (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    conversation_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_vote (conversation_id, user_id),
+    INDEX (conversation_id),
+    INDEX (user_id)
+);
+```
+
+---
+
+## conversation_tags_tb
+| Field | Type | Notes |
+|-------|------|-------|
+| id | BIGINT UNSIGNED PK | Tag ID |
+| name | VARCHAR(100) UNIQUE | Display name |
+| slug | VARCHAR(100) UNIQUE | URL‑safe identifier |
+| description | VARCHAR(255) | Tag purpose |
+| created_at | DATETIME | |
+| updated_at | DATETIME | |
+
+```sql
+CREATE TABLE conversation_tags_tb (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    slug VARCHAR(100) NOT NULL UNIQUE,
+    description VARCHAR(255),
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+```
+
+---
+
+## conversation_tag_map_tb
+| Field | Type | Notes |
+|-------|------|-------|
+| id | BIGINT UNSIGNED PK | Mapping ID |
+| conversation_id | BIGINT UNSIGNED FK | Linked conversation |
+| tag_id | BIGINT UNSIGNED FK | Linked tag |
+| created_at | DATETIME | |
+
+```sql
+CREATE TABLE conversation_tag_map_tb (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    conversation_id BIGINT UNSIGNED NOT NULL,
+    tag_id BIGINT UNSIGNED NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_conversation_tag (conversation_id, tag_id),
+    INDEX (conversation_id),
+    INDEX (tag_id)
+);
+```
+
+---
+
+## attachments_tb
+| Field | Type | Notes |
+|-------|------|-------|
+| id | BIGINT UNSIGNED PK | Attachment ID |
+| conversation_id | BIGINT UNSIGNED FK | Linked conversation |
+| message_id | BIGINT UNSIGNED FK | Linked message (optional) |
+| file_url | TEXT | Stored file path/URL |
+| file_type | VARCHAR(50) | MIME/format |
+| created_at | DATETIME | Timestamp |
+
+```sql
+CREATE TABLE attachments_tb (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    conversation_id BIGINT UNSIGNED NOT NULL,
+    message_id BIGINT UNSIGNED NULL,
+    file_url TEXT NOT NULL,
+    file_type VARCHAR(50),
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX (conversation_id),
+    INDEX (message_id)
+);
+```
+
+---
+
+## conversation_readers_tb
+Tracks the latest time a user has viewed a conversation.
+
+| Field | Type | Notes |
+|-------|------|-------|
+| id | BIGINT UNSIGNED PK | Row ID |
+| conversation_id | BIGINT UNSIGNED FK | Conversation viewed |
+| user_id | BIGINT UNSIGNED FK | Viewer |
+| last_read_at | DATETIME | Last view time |
+
+```sql
+CREATE TABLE conversation_readers_tb (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    conversation_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    last_read_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_reader (conversation_id, user_id),
+    INDEX (conversation_id),
+    INDEX (user_id)
+);
+```
+
+---
+
+## message_reads_tb
+Tracks when a user has read a specific message.
+
+| Field | Type | Notes |
+|-------|------|-------|
+| id | BIGINT UNSIGNED PK | Row ID |
+| message_id | BIGINT UNSIGNED FK | Message viewed |
+| user_id | BIGINT UNSIGNED FK | Viewer |
+| read_at | DATETIME | Timestamp |
+
+```sql
+CREATE TABLE message_reads_tb (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    message_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    read_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_reader (message_id, user_id),
+    INDEX (message_id),
+    INDEX (user_id)
+);
+```
