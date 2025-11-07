@@ -221,18 +221,34 @@ CREATE TABLE IF NOT EXISTS cs_chats_tb (
 | updated_at | DATETIME | Last update |
 
 ```sql
-CREATE TABLE cs_messages_tb (
+CREATE TABLE IF NOT EXISTS cs_messages_tb (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    conversation_id BIGINT UNSIGNED NOT NULL,
+
+    chat_id BIGINT UNSIGNED NOT NULL,
     user_id BIGINT UNSIGNED NOT NULL,
+
+    language_id VARCHAR(10) NOT NULL DEFAULT 'EN',
+
     body TEXT NOT NULL,
     parent_id BIGINT UNSIGNED NULL,
+
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    INDEX (conversation_id),
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    INDEX (chat_id),
     INDEX (user_id),
-    INDEX (parent_id)
+    INDEX (parent_id),
+    INDEX (language_id),
+    INDEX (created_at)
+
+    -- Optional FK:
+    -- FOREIGN KEY (language_id)
+    --     REFERENCES languages_tb(language_id)
+    --     ON UPDATE CASCADE
+    --     ON DELETE SET DEFAULT
 );
+
 ```
 
 ---
@@ -248,16 +264,22 @@ CREATE TABLE cs_messages_tb (
 | created_at | DATETIME | Creation time |
 
 ```sql
-CREATE TABLE attachments_tb (
+CREATE TABLE IF NOT EXISTS cs_attachments_tb (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    conversation_id BIGINT UNSIGNED NOT NULL,
-    message_id BIGINT UNSIGNED NULL,
-    file_url TEXT NOT NULL,
-    file_type VARCHAR(50),
+
+    chat_id BIGINT UNSIGNED NOT NULL,          -- formerly conversation_id
+    message_id BIGINT UNSIGNED NULL,           -- optional: attachment tied to a message
+
+    file_url TEXT NOT NULL,                    -- file path or remote URL
+    file_type VARCHAR(50),                     -- mime / uploaded type
+
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    INDEX (conversation_id),
-    INDEX (message_id)
+
+    INDEX (chat_id),
+    INDEX (message_id),
+    INDEX (created_at)
 );
+
 ```
 
 ---
@@ -271,15 +293,21 @@ CREATE TABLE attachments_tb (
 | created_at | DATETIME | Timestamp |
 
 ```sql
-CREATE TABLE conversation_upvotes_tb (
+CREATE TABLE IF NOT EXISTS cs_chat_upvotes_tb (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    conversation_id BIGINT UNSIGNED NOT NULL,
-    user_id BIGINT UNSIGNED NOT NULL,
+
+    chat_id BIGINT UNSIGNED NOT NULL,      -- formerly conversation_id
+    user_id BIGINT UNSIGNED NOT NULL,      -- Buwana user
+
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE KEY unique_vote (conversation_id, user_id),
-    INDEX (conversation_id),
+
+    -- Prevent duplicate upvotes by the same user on the same chat
+    UNIQUE KEY unique_vote (chat_id, user_id),
+
+    INDEX (chat_id),
     INDEX (user_id)
 );
+
 ```
 
 ---
@@ -295,14 +323,19 @@ CREATE TABLE conversation_upvotes_tb (
 | updated_at | DATETIME | |
 
 ```sql
-CREATE TABLE conversation_tags_tb (
+CREATE TABLE IF NOT EXISTS cs_chat_tags_tb (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL UNIQUE,
-    slug VARCHAR(100) NOT NULL UNIQUE,
-    description VARCHAR(255),
+
+    name VARCHAR(100) NOT NULL UNIQUE,     -- Display name
+    slug VARCHAR(100) NOT NULL UNIQUE,     -- URL-safe token
+
+    description VARCHAR(255),              -- Optional tooltip/purpose text
+
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP
 );
+
 ```
 
 ---
@@ -316,15 +349,20 @@ CREATE TABLE conversation_tags_tb (
 | created_at | DATETIME | |
 
 ```sql
-CREATE TABLE conversation_tag_map_tb (
+CREATE TABLE IF NOT EXISTS cs_chat_tag_map_tb (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    conversation_id BIGINT UNSIGNED NOT NULL,
-    tag_id BIGINT UNSIGNED NOT NULL,
+
+    chat_id BIGINT UNSIGNED NOT NULL,     -- formerly conversation_id
+    tag_id BIGINT UNSIGNED NOT NULL,      -- FK → cs_chat_tags_tb.id
+
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE KEY unique_conversation_tag (conversation_id, tag_id),
-    INDEX (conversation_id),
+
+    UNIQUE KEY unique_chat_tag (chat_id, tag_id),
+
+    INDEX (chat_id),
     INDEX (tag_id)
 );
+
 ```
 
 ---
@@ -340,16 +378,22 @@ CREATE TABLE conversation_tag_map_tb (
 | created_at | DATETIME | Timestamp |
 
 ```sql
-CREATE TABLE attachments_tb (
+CREATE TABLE IF NOT EXISTS cs_attachments_tb (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    conversation_id BIGINT UNSIGNED NOT NULL,
-    message_id BIGINT UNSIGNED NULL,
-    file_url TEXT NOT NULL,
-    file_type VARCHAR(50),
+
+    chat_id BIGINT UNSIGNED NOT NULL,     -- formerly conversation_id
+    message_id BIGINT UNSIGNED NULL,      -- optional: attachment may belong to a message
+
+    file_url TEXT NOT NULL,               -- path or remote URL
+    file_type VARCHAR(50),                -- MIME/format
+
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    INDEX (conversation_id),
-    INDEX (message_id)
+
+    INDEX (chat_id),
+    INDEX (message_id),
+    INDEX (created_at)
 );
+
 ```
 
 ---
@@ -365,14 +409,22 @@ Tracks the latest time a user has viewed a conversation.
 | last_read_at | DATETIME | Last view time |
 
 ```sql
-CREATE TABLE conversation_readers_tb (
+CREATE TABLE IF NOT EXISTS cs_chat_readers_tb (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    conversation_id BIGINT UNSIGNED NOT NULL,
-    user_id BIGINT UNSIGNED NOT NULL,
+
+    chat_id BIGINT UNSIGNED NOT NULL,     -- formerly conversation_id
+    user_id BIGINT UNSIGNED NOT NULL,     -- Buwana user
+
     last_read_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE KEY unique_reader (conversation_id, user_id),
-    INDEX (conversation_id),
-    INDEX (user_id)
+
+    -- One user only has one read-state per chat
+    UNIQUE KEY unique_reader (chat_id, user_id),
+
+    INDEX (chat_id),
+    INDEX (user_id),
+    INDEX (last_read_at)
+);
+
 );
 ```
 
@@ -389,13 +441,20 @@ Tracks when a user has read a specific message.
 | read_at | DATETIME | Timestamp |
 
 ```sql
-CREATE TABLE message_reads_tb (
+CREATE TABLE IF NOT EXISTS cs_message_reads_tb (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    message_id BIGINT UNSIGNED NOT NULL,
-    user_id BIGINT UNSIGNED NOT NULL,
+
+    message_id BIGINT UNSIGNED NOT NULL,   -- FK → cs_messages_tb
+    user_id BIGINT UNSIGNED NOT NULL,      -- Buwana user
+
     read_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    -- User can only have one read state per message
     UNIQUE KEY unique_reader (message_id, user_id),
+
     INDEX (message_id),
-    INDEX (user_id)
+    INDEX (user_id),
+    INDEX (read_at)
 );
+
 ```
