@@ -160,50 +160,39 @@ closed_at | DATETIME NULL | When fully closed
 CREATE TABLE IF NOT EXISTS cs_chats_tb (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 
-    -- Creator of the chat
     user_id BIGINT UNSIGNED NOT NULL,
-
-    -- Language of chat content
     language_id VARCHAR(10) NOT NULL DEFAULT 'EN',
 
-    -- Summary content
     title VARCHAR(255) NOT NULL,
     description TEXT NOT NULL,
 
-    -- Workflow
     status ENUM('open','in_progress','resolved','closed') 
         NOT NULL DEFAULT 'open',
     priority ENUM('low','medium','high','urgent') 
         DEFAULT 'medium',
 
-    -- Optional classification
     category VARCHAR(100),
-
-    -- Staff / dev assignment
     assigned_to BIGINT UNSIGNED,
 
-    -- Timestamps
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP 
         ON UPDATE CURRENT_TIMESTAMP,
     resolved_at DATETIME NULL,
     closed_at DATETIME NULL,
 
-    -- Indexes
     INDEX (user_id),
     INDEX (assigned_to),
     INDEX (status),
     INDEX (priority),
     INDEX (language_id),
 
-    -- Optional foreign key reference
-    -- Uncomment if you want strict reference binding
-    -- CONSTRAINT fk_cs_chats_language
-    --     FOREIGN KEY (language_id)
-    --     REFERENCES languages_tb(language_id)
-    --     ON UPDATE CASCADE
-    --     ON DELETE SET DEFAULT
+    CONSTRAINT fk_cs_chats_language
+        FOREIGN KEY (language_id)
+        REFERENCES languages_tb(language_id)
+        ON UPDATE CASCADE
+        ON DELETE SET DEFAULT
 );
+
 
 ```
 
@@ -240,14 +229,15 @@ CREATE TABLE IF NOT EXISTS cs_messages_tb (
     INDEX (user_id),
     INDEX (parent_id),
     INDEX (language_id),
-    INDEX (created_at)
+    INDEX (created_at),
 
-    -- Optional FK:
-    -- FOREIGN KEY (language_id)
-    --     REFERENCES languages_tb(language_id)
-    --     ON UPDATE CASCADE
-    --     ON DELETE SET DEFAULT
+    CONSTRAINT fk_cs_messages_language
+        FOREIGN KEY (language_id)
+        REFERENCES languages_tb(language_id)
+        ON UPDATE CASCADE
+        ON DELETE SET DEFAULT
 );
+
 
 ```
 
