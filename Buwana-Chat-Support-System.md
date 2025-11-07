@@ -1,7 +1,7 @@
 <html><head></head><body>
 <h2>Overview</h2>
-<p>The <strong>Buwana Support Conversations System</strong> extends the Buwana user management database to allow unified bug reporting, feedback handling, and internal support response flow across all Buwana‑enabled applications. Users from any Buwana‑connected app can initiate a support conversation; and our dev and support team can respond, track status, tag and prioritize conversations, and coordinate resolution.</p>
-<p>This system is intentionally named using <strong>generic conversation/message terminology</strong>, rather than support‑specific labels. The structure allows future evolution to support:</p>
+<p>The <strong>Buwana Chat Support (CS) System</strong> extends the Buwana user management database to allow unified bug reporting, feedback handling, and internal support response flow across all Buwana‑enabled applications. Users from any Buwana‑connected app can initiate a support conversation; and our dev and support team can respond, track status, tag and prioritize conversations, and coordinate resolution.</p>
+<p>This system is intentionally named using <strong>generic chat/message terminology</strong>, rather than support‑specific labels. The structure allows future evolution to support:</p>
 <ul>
 <li>
 <p>Public community forums</p>
@@ -53,31 +53,31 @@
 <p>This ensures the Buwana ecosystem has an integrated support and collaboration pipeline independent from any individual app.</p>
 <hr>
 <h2>Core Tables</h2>
-<p>The following <strong>eighth tables</strong> represent the foundational conversation system:</p>
+<p>The following <strong>eighth tables</strong> represent the foundational chat support system:</p>
 <ol>
 <li>
-<p><strong>conversations_tb</strong> — container thread for a user‑initiated discussion</p>
+<p><strong>cs_chats_tb</strong> — container thread for a user‑initiated discussion</p>
 </li>
 <li>
-<p><strong>messages_tb</strong> — individual message entries inside a conversation</p>
+<p><strong>cs_messages_tb</strong> — individual message entries inside a conversation</p>
 </li>
 <li>
-<p><strong>attachments_tb</strong> — files associated with a conversation or specific message</p>
+<p><strong>cs_attachments_tb</strong> — files associated with a conversation or specific message</p>
 </li>
 <li>
-<p><strong>conversation_upvotes_tb</strong> — user votes signaling importance/support</p>
+<p><strong>cs_chat_upvotes_tb</strong> — user votes signaling importance/support</p>
 </li>
 <li>
-<p><strong>conversation_tags_tb</strong> — central label/catalog table for tagging</p>
+<p><strong>cs_chat_tags_tb</strong> — central label/catalog table for tagging</p>
 </li>
 <li>
-<p><strong>conversation_tag_map_tb</strong> — many‑to‑many table assigning tags to conversations</p>
+<p><strong>cs_chat_tag_map_tb</strong> — many‑to‑many table assigning tags to conversations</p>
 </li>
 <li>
-<p><strong>conversation_readers_tb</strong> — track who has accessed conversations</p>
+<p><strong>cs_chat_readers_tb</strong> — track who has accessed conversations</p>
 </li>
 <li>
-<p><strong>message_reads_tb</strong> — track who has read messages</p>
+<p><strong>cs_message_reads_tb</strong> — track who has read messages</p>
 </li>
 </ol>
 
@@ -85,59 +85,59 @@
 <h2>Table Descriptions</h2>
 <ol>
 <li>
-<p><code>conversations_tb</code></p>
+<p><code>cs_chats_tb</code></p>
 </li>
 </ol>
 <p>Represents a conversation thread created by a Buwana user. Contains summary, workflow status, optional assignment, and timestamps.</p>
 <ol start="2">
 <li>
-<p><code>messages_tb</code></p>
+<p><code>cs_messages_tb</code></p>
 </li>
 </ol>
 <p>Stores individual user or staff messages belonging to a conversation. Enables threaded interactions.</p>
 <ol start="3">
 <li>
-<p><code>attachments_tb</code></p>
+<p><code>cs_attachments_tb</code></p>
 </li>
 </ol>
 <p>Stores metadata for uploaded files (e.g., screenshots) attached to either the full conversation or individual messages.</p>
 <ol start="4">
 <li>
-<p><code>conversation_upvotes_tb</code></p>
+<p><code>cs_conversation_upvotes_tb</code></p>
 </li>
 </ol>
 <p>Tracks Buwana users who upvote a conversation, improving prioritization.</p>
 <ol start="5">
 <li>
-<p><code>conversation_tags_tb</code></p>
+<p><code>cs_conversation_tags_tb</code></p>
 </li>
 </ol>
 <p>Defines the set of available tags.</p>
 <ol start="6">
 <li>
-<p><code>conversation_tag_map_tb</code></p>
+<p><code>cs_chats_tag_map_tb</code></p>
 </li>
 </ol>
 <p>Assigns tags to conversations (many‑to‑many relation).</p>
 <ol start="7">
 <li>
-<p><code>conversation_readers_tb</code></p>
+<p><code>cs_chats_readers_tb</code></p>
 </li>
 </ol>
 <p>Tracks the latest time a user has viewed a conversation. Supports determining unread conversations.</p>
 <ol start="8">
 <li>
-<p><code>message_reads_tb</code></p>
+<p><code>cs_message_reads_tb</code></p>
 </li>
 </ol>
 <p>Tracks when a user has read a specific message. Enables per‑message read status.</p>
 <hr>
 <h1>Table Schemas</h1>
-<h2>conversations_tb</h2>
+<h2>cs_chats_tb</h2>
 
 Field | Type | Notes
 -- | -- | --
-id | BIGINT UNSIGNED PK | Unique conversation ID
+id | BIGINT UNSIGNED PK | Unique chat ID
 user_id | BIGINT UNSIGNED FK | Creator (Buwana user)
 title | VARCHAR(255) | Summary title
 description | TEXT | Summary body
@@ -155,11 +155,61 @@ closed_at | DATETIME NULL | When fully closed
 <hr>
 
 
+```sql
 
+CREATE TABLE IF NOT EXISTS cs_chats_tb (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+
+    -- Creator of the chat
+    user_id BIGINT UNSIGNED NOT NULL,
+
+    -- Language of chat content
+    language_id VARCHAR(10) NOT NULL DEFAULT 'EN',
+
+    -- Summary content
+    title VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+
+    -- Workflow
+    status ENUM('open','in_progress','resolved','closed') 
+        NOT NULL DEFAULT 'open',
+    priority ENUM('low','medium','high','urgent') 
+        DEFAULT 'medium',
+
+    -- Optional classification
+    category VARCHAR(100),
+
+    -- Staff / dev assignment
+    assigned_to BIGINT UNSIGNED,
+
+    -- Timestamps
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP 
+        ON UPDATE CURRENT_TIMESTAMP,
+    resolved_at DATETIME NULL,
+    closed_at DATETIME NULL,
+
+    -- Indexes
+    INDEX (user_id),
+    INDEX (assigned_to),
+    INDEX (status),
+    INDEX (priority),
+    INDEX (language_id),
+
+    -- Optional foreign key reference
+    -- Uncomment if you want strict reference binding
+    -- CONSTRAINT fk_cs_chats_language
+    --     FOREIGN KEY (language_id)
+    --     REFERENCES languages_tb(language_id)
+    --     ON UPDATE CASCADE
+    --     ON DELETE SET DEFAULT
+);
+
+```
 
 ---
 
-## messages_tb
+## cs_messages_tb
 | Field | Type | Notes |
 |-------|------|-------|
 | id | BIGINT UNSIGNED PK | Message ID |
@@ -171,7 +221,7 @@ closed_at | DATETIME NULL | When fully closed
 | updated_at | DATETIME | Last update |
 
 ```sql
-CREATE TABLE messages_tb (
+CREATE TABLE cs_messages_tb (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     conversation_id BIGINT UNSIGNED NOT NULL,
     user_id BIGINT UNSIGNED NOT NULL,
