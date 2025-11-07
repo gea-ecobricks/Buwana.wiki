@@ -139,10 +139,12 @@ Field | Type | Notes
 -- | -- | --
 id | BIGINT UNSIGNED PK | Unique chat ID
 user_id | BIGINT UNSIGNED FK | Creator (Buwana user)
+app_id | INT(11) FK NOT NULL | Associated app (from apps_tb)
+language_id | VARCHAR(10) FK | Chat language (from languages_tb), default 'EN'
 title | VARCHAR(255) | Summary title
 description | TEXT | Summary body
-status | ENUM | Workflow state
-priority | ENUM | Priority assignment
+status | ENUM | Workflow state (open, in_progress, resolved, closed)
+priority | ENUM | Priority level (low, medium, high, urgent)
 category | VARCHAR(100) | Optional classification
 assigned_to | BIGINT UNSIGNED | Staff/developer handling
 created_at | DATETIME | Creation time
@@ -150,6 +152,7 @@ updated_at | DATETIME | Last update
 resolved_at | DATETIME NULL | When resolved
 closed_at | DATETIME NULL | When fully closed
 
+</body></html>
 
 
 <hr>
@@ -157,41 +160,12 @@ closed_at | DATETIME NULL | When fully closed
 
 ```sql
 
-CREATE TABLE IF NOT EXISTS cs_chats_tb (
-    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-
-    user_id BIGINT UNSIGNED NOT NULL,
-    language_id VARCHAR(10) NOT NULL DEFAULT 'EN',
-
-    title VARCHAR(255) NOT NULL,
-    description TEXT NOT NULL,
-
-    status ENUM('open','in_progress','resolved','closed') 
-        NOT NULL DEFAULT 'open',
-    priority ENUM('low','medium','high','urgent') 
-        DEFAULT 'medium',
-
-    category VARCHAR(100),
-    assigned_to BIGINT UNSIGNED,
-
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP 
-        ON UPDATE CURRENT_TIMESTAMP,
-    resolved_at DATETIME NULL,
-    closed_at DATETIME NULL,
-
-    INDEX (user_id),
-    INDEX (assigned_to),
-    INDEX (status),
-    INDEX (priority),
-    INDEX (language_id),
-
-    CONSTRAINT fk_cs_chats_language
-        FOREIGN KEY (language_id)
-        REFERENCES languages_tb(language_id)
-        ON UPDATE CASCADE
-        ON DELETE SET DEFAULT
-);
+ALTER TABLE cs_chats_tb
+ADD CONSTRAINT fk_cs_chats_app
+    FOREIGN KEY (app_id)
+    REFERENCES apps_tb(app_id)
+    ON UPDATE CASCADE
+    ON DELETE RESTRICT;
 
 
 ```
