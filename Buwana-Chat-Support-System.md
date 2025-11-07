@@ -240,38 +240,6 @@ CREATE TABLE IF NOT EXISTS cs_messages_tb (
 
 
 ```
-
----
-
-## attachments_tb
-| Field | Type | Notes |
-|-------|------|-------|
-| id | BIGINT UNSIGNED PK | Attachment ID |
-| conversation_id | BIGINT UNSIGNED FK | Linked conversation |
-| message_id | BIGINT UNSIGNED FK | Optional linked message |
-| file_url | TEXT | Stored file path/URL |
-| file_type | VARCHAR(50) | MIME/format |
-| created_at | DATETIME | Creation time |
-
-```sql
-CREATE TABLE IF NOT EXISTS cs_attachments_tb (
-    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-
-    chat_id BIGINT UNSIGNED NOT NULL,          -- formerly conversation_id
-    message_id BIGINT UNSIGNED NULL,           -- optional: attachment tied to a message
-
-    file_url TEXT NOT NULL,                    -- file path or remote URL
-    file_type VARCHAR(50),                     -- mime / uploaded type
-
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    INDEX (chat_id),
-    INDEX (message_id),
-    INDEX (created_at)
-);
-
-```
-
 ---
 
 ## conversation_upvotes_tb
@@ -415,7 +383,6 @@ CREATE TABLE IF NOT EXISTS cs_chat_readers_tb (
     INDEX (last_read_at)
 );
 
-);
 ```
 
 ---
